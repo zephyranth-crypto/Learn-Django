@@ -25,4 +25,7 @@ def receipes(request):
 
         return redirect("/receipes/")
 
-    return render(request, 'receipes.html')
+    queryset = Receipe.objects.all()
+    context = {'receipes': queryset}
+
+    return render(request, 'receipes.html', context)
