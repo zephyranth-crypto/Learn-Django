@@ -30,7 +30,8 @@ urlpatterns = [
     path('', home, name='home'),
     path('about/', about, name='about'),
     path('contact/', contact, name='contact'),
-    path('receipes/', receipes, name='receipes'),
+    path('delete-receipe/<id>/', delete_receipe, name="delete_receipe"),
+    path('receipes/', receipes, name="receipes"),
 ]
 
 if settings.DEBUG:

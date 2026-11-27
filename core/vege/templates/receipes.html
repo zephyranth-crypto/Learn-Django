@@ -25,8 +25,6 @@
     <button type="submit" class="btn-solid theme-success">Add Receipe</button>
   </form>
 
-  {{receipes}}
-
   <table class="table">
     <thead>
       <tr>
@@ -34,6 +32,7 @@
         <th scope="col">Receipe name</th>
         <th scope="col">Receipe Description</th>
         <th scope="col">Image</th>
+        <th scope="col">Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -45,6 +44,11 @@
         <td>
           <img src="/media/{{receipe.receipe_image}}" style="height : 100px">
         </td>
+
+        <td>
+          <a href="/delete-receipe/{{receipe.id}}/" class="btn-solid theme-danger">Delete</a>
+        </td>
+
       </tr>
       {% endfor %}
     </tbody>
