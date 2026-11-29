@@ -24,37 +24,55 @@
 
     <button type="submit" class="btn-solid theme-success">Add Receipe</button>
   </form>
+  <hr>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">#</th>
-        <th scope="col">Receipe name</th>
-        <th scope="col">Receipe Description</th>
-        <th scope="col">Image</th>
-        <th scope="col">Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for receipe in receipes %}
-      <tr>
-        <th scope="row">{{forloop.counter}}</th>
-        <td>{{receipe.receipe_name}}</td>
-        <td>{{receipe.receipe_description}}</td>
-        <td>
-          <img src="/media/{{receipe.receipe_image}}" style="height : 100px">
-        </td>
+  <div class="mt-5">
+    <div class="mx-auto col-6">
 
-        <td>
-          <a href="/delete-receipe/{{receipe.id}}/" class="btn-solid theme-danger m-2">Delete</a>
-          <br>
-          <a href="/update-receipe/{{receipe.id}}/" class="btn-solid theme-success">Update</a>
-        </td>
+      <form>
+        <div class="mb-3">
 
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+          <label class="form-label">Search Food</label><br>
+
+          <input name="search" required type="text" class="form-control">
+          <button type="submit" class="btn-solid theme-primary">Search</button>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<table class="table mt-5">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Receipe name</th>
+      <th scope="col">Receipe Description</th>
+      <th scope="col">Image</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for receipe in receipes %}
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{receipe.receipe_name}}</td>
+      <td>{{receipe.receipe_description}}</td>
+      <td>
+        <img src="/media/{{receipe.receipe_image}}" style="height : 100px">
+      </td>
+
+      <td>
+        <a href="/delete-receipe/{{receipe.id}}/" class="btn-solid theme-danger m-2">Delete</a>
+        <br>
+        <a href="/update-receipe/{{receipe.id}}/" class="btn-solid theme-success">Update</a>
+      </td>
+
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
 
 </div>
 
