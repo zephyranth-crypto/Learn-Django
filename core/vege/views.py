@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from vege.models import Receipe
 from django.contrib.auth.models import User
 from django.contrib import messages
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 
 # Create your views here.
 
@@ -85,6 +85,10 @@ def login_page(request):
             return redirect('/receipes/')
         
     return render(request, 'login.html')
+
+def logout_page(request):
+    logout(request)
+    return redirect('/login/')
 
 def register(request):
 
