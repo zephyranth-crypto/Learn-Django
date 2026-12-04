@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from vege.models import Receipe
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.contrib.auth import authenticate, login
 
 # Create your views here.
 
@@ -64,6 +65,25 @@ def delete_receipe(request, id):
     return redirect('/receipes/')
 
 def login_page(request):
+
+    if request.method == "POST":
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        if not User.objects.filter(username = username).exists():
+            messages.error(request, 'Invalid Username')
+            return redirect('/login/')
+
+        user = authenticate(username=username, password=password)
+
+        if user is None:
+            messages.error(request, 'Invalid Password !')
+            return redirect('/login/')
+
+        else:
+            login(request, user)
+            return redirect('/receipes/')
+        
     return render(request, 'login.html')
 
 def register(request):
