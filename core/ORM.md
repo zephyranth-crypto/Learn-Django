@@ -9,6 +9,7 @@
 - Receipe.objects.filter(receipe_view_count__gte = 100) : Greater than or equals to 100 
 
 # Random Number Initialization 
-code``` 
+```python
 import random
 vege.receipe_view_count = random.randint(10, 100)
+```
