@@ -6,11 +6,11 @@ from .models import *
 
 def seed_db(n=10) -> None:
     try:
+        departments_objs = Department.objects.all()
         for i in range(0, n):
-
-            departments_objs = Department.objects.all()
             random_index = random.randint(0, len(departments_objs)-1)
             department = departments_objs[random_index]
+            #department = random.choice(departments_objs)
 
             student_id = f'STU-0{random.randint(199, 999)}'
             student_name = fake.name()
