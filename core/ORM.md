@@ -43,3 +43,4 @@ queryset = Student.objects.filter(department__department__in = option)
 queryset = Student.objects.exclude(department__department = "Civil")
 - it returns all the entry other than department of civil engineering 
 
+mmmmmm
